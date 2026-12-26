@@ -1,0 +1,23 @@
+// The slice of Qt5's QRegExp the shader highlighter uses, so qt5compat isn't needed.
+#pragma once
+#include <QRegularExpression>
+#include <QString>
+
+class QRegExp
+{
+public:
+    QRegExp() {}
+    explicit QRegExp(const QString& pattern) : re(pattern) {}
+
+    int indexIn(const QString& text, int from = 0) const
+    {
+        QRegularExpressionMatch m = re.match(text, from);
+        length = m.hasMatch() ? int(m.capturedLength()) : -1;
+        return m.hasMatch() ? int(m.capturedStart()) : -1;
+    }
+    int matchedLength() const { return length; }
+
+private:
+    QRegularExpression re;
+    mutable int        length = -1;
+};
